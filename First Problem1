@@ -14,7 +14,7 @@ public:
             int area = h * width;
             if (area > maxArea) maxArea = area;
 
-            // move the pointer at the shorter line inward
+            /////// move the pointer at the shorter line inward
             if (height[left] < height[right]) {
                 ++left;
             } else {
