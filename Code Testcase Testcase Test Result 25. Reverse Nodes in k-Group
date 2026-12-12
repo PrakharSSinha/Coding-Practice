@@ -1,0 +1,60 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+private:
+    // Reverses a segment starting at `head` for `k` nodes and returns the new head.
+    ListNode* reverseKNodes(ListNode* head, int k) {
+        ListNode* prev = nullptr;
+        ListNode* curr = head;
+        while (k-- > 0 && curr != nullptr) {
+            ListNode* nextNode = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = nextNode;
+        }
+        return prev;
+    }
+
+public:
+    ListNode* reverseKGroup(ListNode* head, int k) {
+        if (head == nullptr || k <= 1) {
+            return head;
+        }
+
+        ListNode dummy(0, head);
+        ListNode* groupPrev = &dummy;
+
+        while (true) {
+            // 1. Verify there are at least k nodes left in this group.
+            ListNode* kth = groupPrev;
+            for (int i = 0; i < k && kth != nullptr; ++i) {
+                kth = kth->next;
+            }
+            if (kth == nullptr) {
+                break;
+            }
+
+            // 2. Capture boundaries before reversing.
+            ListNode* groupStart = groupPrev->next;
+            ListNode* nextGroupStart = kth->next;
+
+            // 3. Reverse the k nodes and stitch boundaries back together.
+            ListNode* newGroupHead = reverseKNodes(groupStart, k);
+            groupPrev->next = newGroupHead;
+            groupStart->next = nextGroupStart;
+
+            // 4. Move groupPrev to the end of the just-reversed group.
+            groupPrev = groupStart;
+        }
+
+        return dummy.next;
+    }
+};
