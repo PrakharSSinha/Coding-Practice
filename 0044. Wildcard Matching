@@ -1,0 +1,32 @@
+class Solution {
+public:
+    bool isMatch(string s, string p) {
+        int m = static_cast<int>(s.size());
+        int n = static_cast<int>(p.size());
+        int i = 0, j = 0;
+        int starIdx = -1, matchIdx = 0;
+
+        while (i < m) {
+            if (j < n && (p[j] == '?' || s[i] == p[j])) {
+                ++i;
+                ++j;
+            } else if (j < n && p[j] == '*') {
+                starIdx = j;
+                matchIdx = i;
+                ++j;
+            } else if (starIdx != -1) {
+                j = starIdx + 1;
+                ++matchIdx;
+                i = matchIdx;
+            } else {
+                return false;
+            }
+        }
+
+        while (j < n && p[j] == '*') {
+            ++j;
+        }
+
+        return j == n;
+    }
+};
