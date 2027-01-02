@@ -1,0 +1,30 @@
+class Solution {
+public:
+    string getPermutation(int n, int k) {
+        vector<int> nums;
+        int fact = 1;
+        for (int i = 1; i < n; ++i) {
+            fact *= i;
+            nums.push_back(i);
+        }
+        nums.push_back(n);
+
+        --k; // Convert to 0-based index
+        string result;
+
+        while (true) {
+            int idx = k / fact;
+            result += to_string(nums[idx]);
+            nums.erase(nums.begin() + idx);
+
+            if (nums.empty()) {
+                break;
+            }
+
+            k %= fact;
+            fact /= static_cast<int>(nums.size());
+        }
+
+        return result;
+    }
+};
